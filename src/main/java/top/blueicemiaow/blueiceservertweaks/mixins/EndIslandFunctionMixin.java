@@ -13,6 +13,6 @@ import top.blueicemiaow.blueiceservertweaks.tools.ConfigHelper;
 public abstract class EndIslandFunctionMixin {
     @ModifyConstant(method = "getHeightValue", constant = @Constant(floatValue = -100F))
     private static float getHeightValue(float constant, @Local(name = "sectionX", argsOnly = true) int sectionX, @Local(name = "sectionZ", argsOnly = true) int sectionZ) {
-        return ConfigHelper.get(Config.end_ring_fix) ? Mth.clamp(100.0F - Mth.sqrt(sectionX * sectionX + sectionZ * sectionZ) * 8.0F, -100.0F, 80.0F) : constant;
+        return ConfigHelper.get(Config.end_ring_fix) ? Math.clamp(100.0F - Mth.sqrt(sectionX * sectionX + sectionZ * sectionZ) * 8.0F, -100.0F, 80.0F) : constant;
     }
 }

@@ -1,10 +1,10 @@
 package top.blueicemiaow.blueiceservertweaks.commands.lvl0;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.server.level.ServerPlayer;
 import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
 import top.blueicemiaow.blueiceservertweaks.api.References;
@@ -43,9 +43,9 @@ public class Fly {
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {
-        dispatcher.register(Commands.literal("fly").then(Commands.argument("enabled", BoolArgumentType.bool()).executes(arguments -> {
+        dispatcher.register(Commands.literal("fly").then(Commands.argument("enabled", BooleanArgument.bool()).executes(arguments -> {
             if (arguments.getSource().getEntity() instanceof ServerPlayer player && PermissionHelper.check(player, "fly")) {
-                set(player, BoolArgumentType.getBool(arguments, "enabled"));
+                set(player, BooleanArgument.getBool(arguments, "enabled"));
             }
             return 0;
         })));

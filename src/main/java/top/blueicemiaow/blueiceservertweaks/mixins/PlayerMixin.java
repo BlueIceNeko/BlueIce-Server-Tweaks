@@ -14,7 +14,7 @@ public abstract class PlayerMixin {
             method = "tick",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/util/Mth;clamp(DDD)D"
+                    target = "Ljava/lang/Math;clamp(DDD)D"
             )
     )
     private double tick(double value, double min, double max, Operation<Double> original) {

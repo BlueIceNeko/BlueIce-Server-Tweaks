@@ -6,7 +6,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
-import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
 
 public class Tags {
     public static final TagKey<Block>       EMPTY_BLOCK = TagKey.create(Registries.BLOCK,                getIdentifier("empty"));
@@ -20,6 +19,6 @@ public class Tags {
     public static final TagKey<Enchantment> EXCLUDED = TagKey.create(Registries.ENCHANTMENT,             getIdentifier("excluded"));
 
     public static Identifier getIdentifier(String key) {
-        return Identifier.fromNamespaceAndPath(BlueIceServerTweaks.MODID, key);
+        return Identifier.fromNamespaceAndPath(Constants.MODID, key);
     }
 }

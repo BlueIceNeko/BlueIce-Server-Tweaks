@@ -4,7 +4,9 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.ai.gossip.GossipType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.gamerules.GameRules;
+import top.blueicemiaow.blueiceservertweaks.mixins.BlockBehaviourMixin;
 import top.blueicemiaow.blueiceservertweaks.mixins.GossipTypeMixin;
 
 public class Post {
@@ -27,5 +29,14 @@ public class Post {
             level.resetWeatherCycle();
             server.setDifficulty(Difficulty.HARD, true);
         }
+    }
+
+    public static void smoothPackedIceBricks(ServerLevel level, boolean enabled) {
+        float value = enabled ? 0.98f : 0.6f;
+        ((BlockBehaviourMixin) Blocks.PACKED_ICE_BRICKS).setFriction(value);
+        ((BlockBehaviourMixin) Blocks.PACKED_ICE_BRICK_SLAB).setFriction(value);
+        ((BlockBehaviourMixin) Blocks.PACKED_ICE_BRICK_STAIRS).setFriction(value);
+        ((BlockBehaviourMixin) Blocks.PACKED_ICE_BRICK_WALL).setFriction(value);
+        ((BlockBehaviourMixin) Blocks.CHISELED_PACKED_ICE).setFriction(value);
     }
 }

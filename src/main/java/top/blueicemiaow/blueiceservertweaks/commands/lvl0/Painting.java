@@ -1,11 +1,11 @@
 package top.blueicemiaow.blueiceservertweaks.commands.lvl0;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
@@ -21,9 +21,9 @@ import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 
 public class Painting {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {
-        dispatcher.register(Commands.literal("painting").then(Commands.argument("id", StringArgumentType.greedyString()).executes(arguments -> {
+        dispatcher.register(Commands.literal("painting").then(Commands.argument("id", StringArgument.greedyString()).executes(arguments -> {
             if (arguments.getSource().getEntity() instanceof ServerPlayer player && PermissionHelper.check(player, "painting")) {
-                String id = StringArgumentType.getString(arguments, "id");
+                String id = StringArgument.getString(arguments, "id");
                 String snbt = "{id:\"minecraft:painting\",variant:\"%s\"}".formatted(id);
                 CompoundTag nbt;
                 try {

@@ -1,10 +1,10 @@
 package top.blueicemiaow.blueiceservertweaks.commands.lvl0;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -37,9 +37,9 @@ public class Compass {
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {
-        dispatcher.register(Commands.literal("compass").then(Commands.argument("location", BlockPosArgument.blockPos()).then(Commands.argument("name", StringArgumentType.greedyString()).executes(arguments -> {
+        dispatcher.register(Commands.literal("compass").then(Commands.argument("location", BlockPosArgument.blockPos()).then(Commands.argument("name", StringArgument.greedyString()).executes(arguments -> {
             if (arguments.getSource().getEntity() instanceof ServerPlayer player && PermissionHelper.check(player, "compass")) {
-                run(player, BlockPosArgument.getLoadedBlockPos(arguments, "location"), StringArgumentType.getString(arguments, "name"));
+                run(player, BlockPosArgument.getLoadedBlockPos(arguments, "location"), StringArgument.getString(arguments, "name"));
             }
             return 0;
         })).executes(arguments -> {

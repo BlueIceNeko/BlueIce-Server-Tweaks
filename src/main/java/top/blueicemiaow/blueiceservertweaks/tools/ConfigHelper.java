@@ -1,8 +1,8 @@
 package top.blueicemiaow.blueiceservertweaks.tools;
 
-import com.google.gson.Gson;
 import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
 import top.blueicemiaow.blueiceservertweaks.api.Config;
+import top.blueicemiaow.blueiceservertweaks.api.Constants;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -30,7 +30,7 @@ public class ConfigHelper {
             try {
                 Files.createDirectory(path);
             } catch (IOException e) {
-                BlueIceServerTweaks.WRAPPER.error(CFG_CREATE_FATAL);
+                Constants.WRAPPER.error(CFG_CREATE_FATAL);
                 e.printStackTrace();
                 return;
             }
@@ -44,12 +44,11 @@ public class ConfigHelper {
         try {
             json = Files.readString(file);
         } catch (IOException e) {
-            BlueIceServerTweaks.WRAPPER.fatal(CFG_READ_FATAL);
+            Constants.WRAPPER.fatal(CFG_READ_FATAL);
             e.printStackTrace();
             throw new RuntimeException(CFG_READ_FATAL);
         }
-        Gson gson = new Gson();
-        BlueIceServerTweaks.config = gson.fromJson(json, Config.class);
+        BlueIceServerTweaks.config = Constants.GSON.fromJson(json, Config.class);
     }
 
     public static void write() {
@@ -58,7 +57,7 @@ public class ConfigHelper {
             try {
                 Files.createDirectory(path);
             } catch (IOException e) {
-                BlueIceServerTweaks.WRAPPER.error(CFG_CREATE_FATAL);
+                Constants.WRAPPER.error(CFG_CREATE_FATAL);
                 e.printStackTrace();
                 return;
             }
@@ -68,17 +67,16 @@ public class ConfigHelper {
             try {
                 Files.createFile(file);
             } catch (IOException e) {
-                BlueIceServerTweaks.WRAPPER.fatal(CFG_CREATE_FATAL);
+                Constants.WRAPPER.fatal(CFG_CREATE_FATAL);
                 e.printStackTrace();
                 throw new RuntimeException(CFG_CREATE_FATAL);
             }
         }
-        Gson gson = new Gson();
-        String json = gson.toJson(BlueIceServerTweaks.config);
+        String json = Constants.GSON.toJson(BlueIceServerTweaks.config);
         try {
             Files.writeString(file, json);
         } catch (IOException e) {
-            BlueIceServerTweaks.WRAPPER.fatal(CFG_WRITE_FATAL);
+            Constants.WRAPPER.fatal(CFG_WRITE_FATAL);
             e.printStackTrace();
             throw new RuntimeException(CFG_WRITE_FATAL);
         }

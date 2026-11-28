@@ -6,11 +6,12 @@ import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import oshi.SystemInfo;
+import oshi.ffm.SystemInfo;
 import oshi.hardware.CentralProcessor;
 import oshi.software.os.OperatingSystem;
-import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
+import top.blueicemiaow.blueiceservertweaks.api.Constants;
 import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
+import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 
 import java.util.ArrayList;
@@ -139,7 +140,7 @@ public class GetInfos {
                 mc("minecraft", "Minecraft"),
                 mc("fabricloader", "Fabric Loader"),
                 mc("fabric-api", "Fabric API"),
-                mc(BlueIceServerTweaks.MODID, "BlueIce Server Tweaks")
+                mc(Constants.MODID, "BlueIce Server Tweaks")
         );
     }
 
@@ -158,7 +159,7 @@ public class GetInfos {
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {
-        dispatcher.register(Commands.literal("getinfos").requires(Commands.hasPermission(Commands.LEVEL_ADMINS)).executes(arguments -> {
+        dispatcher.register(Commands.literal("getinfos").requires(Commands.hasPermission(PermissionHelper.ADMINS)).executes(arguments -> {
             CommandHelper.log(arguments, cpu());
             CommandHelper.log(arguments, os());
             CommandHelper.log(arguments, mem());

@@ -26,6 +26,7 @@ public class Config {
     public static final String prevent_anvil_break = "prevent_anvil_break";
     public static final String prevent_nether_portal_break = "prevent_nether_portal_break";
     public static final String prevent_straw_bed_break = "prevent_straw_bed_break";
+    public static final String prevent_brittle_ice_break = "prevent_brittle_ice_break";
     public static final String prevent_copper_oxidize = "prevent_copper_oxidize";
     public static final String prevent_farmland_be_trampled = "prevent_farmland_be_trampled";
     public static final String prevent_respawn_point_produce_fire = "prevent_respawn_point_produce_fire";
@@ -35,7 +36,6 @@ public class Config {
     public static final String remove_enchantment_power_limit = "remove_enchantment_power_limit";
     public static final String remove_lead_length_limit = "remove_lead_length_limit";
     public static final String remove_crop_light_restriction = "remove_crop_light_restriction";
-    public static final String remove_mushroom_light_restriction = "remove_mushroom_light_restriction";
     public static final String remove_player_movement_bound = "remove_player_movement_bound";
     public static final String tripwire_hook_fix = "tripwire_hook_fix";
     public static final String respawn_immunity_fix = "respawn_immunity_fix";
@@ -63,6 +63,7 @@ public class Config {
     public static final String tnt_arrow = "tnt_arrow";
     public static final String fire_charge_arrow = "fire_charge_arrow";
     public static final String ender_pearl_arrow = "ender_pearl_arrow";
+    public static final String smooth_packed_ice_bricks = "smooth_packed_ice_bricks";
     public static final String chiseled_bookshelf_provide_enchantment_power = "chiseled_bookshelf_provide_enchantment_power";
     public static final String permission_system = "permission_system";
     public static final String sudo = "sudo";
@@ -76,7 +77,8 @@ public class Config {
 
     public static final HashMap<String, PostOperation> posts = new HashMap<>(Map.ofEntries(
             Map.entry(villager_major_positive_fix, Post::majorPositive),
-            Map.entry(debug_gamerule, Post::debugGamerule)
+            Map.entry(debug_gamerule, Post::debugGamerule),
+            Map.entry(smooth_packed_ice_bricks, Post::smoothPackedIceBricks)
     ));
 
     @FunctionalInterface
@@ -95,6 +97,7 @@ public class Config {
                     Map.entry(prevent_anvil_break, false),
                     Map.entry(prevent_nether_portal_break, false),
                     Map.entry(prevent_straw_bed_break, false),
+                    Map.entry(prevent_brittle_ice_break, false),
                     Map.entry(prevent_copper_oxidize, false),
                     Map.entry(prevent_farmland_be_trampled, false),
                     Map.entry(prevent_respawn_point_produce_fire, false),
@@ -104,7 +107,6 @@ public class Config {
                     Map.entry(remove_enchantment_power_limit, false),
                     Map.entry(remove_lead_length_limit, false),
                     Map.entry(remove_crop_light_restriction, false),
-                    Map.entry(remove_mushroom_light_restriction, false),
                     Map.entry(remove_player_movement_bound, false),
                     Map.entry(tripwire_hook_fix, false),
                     Map.entry(respawn_immunity_fix, false),
@@ -132,6 +134,7 @@ public class Config {
                     Map.entry(tnt_arrow, false),
                     Map.entry(fire_charge_arrow, false),
                     Map.entry(ender_pearl_arrow, false),
+                    Map.entry(smooth_packed_ice_bricks, false),
                     Map.entry(chiseled_bookshelf_provide_enchantment_power, false),
                     Map.entry(permission_system, true),
                     Map.entry(sudo, true)
@@ -142,10 +145,10 @@ public class Config {
     public HashMap<String, Boolean> functions;
 
     public boolean get(String function) {
-        if (this.functions.containsKey(function)) {
+        if (this.has(function)) {
             return this.functions.get(function);
         }
-        if (defaultConfig.functions.containsKey(function)) {
+        if (defaultConfig.has(function)) {
             return defaultConfig.get(function);
         }
         return false;
@@ -153,6 +156,10 @@ public class Config {
 
     public void set(String function, boolean enabled) {
         this.functions.put(function, enabled);
+    }
+
+    public boolean has(String function) {
+        return this.functions.containsKey(function);
     }
 
     public String language;

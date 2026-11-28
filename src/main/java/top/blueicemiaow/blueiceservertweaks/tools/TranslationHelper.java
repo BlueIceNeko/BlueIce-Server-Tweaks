@@ -252,6 +252,10 @@ public class TranslationHelper {
                 new String[] {"en_us", "zh_cn"},
                 new String[] {"Prevent straw bed break", "阻止麦秆床破碎"}
         ));
+        add(Config.prevent_brittle_ice_break, new Translation(
+                new String[] {"en_us", "zh_cn"},
+                new String[] {"Prevent brittle ice break", "阻止脆冰破碎"}
+        ));
         add(Config.prevent_copper_oxidize, new Translation(
                 new String[] {"en_us", "zh_cn"},
                 new String[] {"Prevent copper block family oxidize", "阻止铜块系列氧化"}
@@ -287,10 +291,6 @@ public class TranslationHelper {
         add(Config.remove_crop_light_restriction, new Translation(
                 new String[] {"en_us", "zh_cn"},
                 new String[] {"Remove crop light restriction", "移除作物光照限制"}
-        ));
-        add(Config.remove_mushroom_light_restriction, new Translation(
-                new String[] {"en_us", "zh_cn"},
-                new String[] {"Remove mushroom light restriction", "移除蘑菇光照限制"}
         ));
         add(Config.remove_player_movement_bound, new Translation(
                 new String[] {"en_us", "zh_cn"},
@@ -399,6 +399,10 @@ public class TranslationHelper {
         add(Config.ender_pearl_arrow, new Translation(
                 new String[] {"en_us", "zh_cn"},
                 new String[] {"Ender pearl as payload of arrows", "末影珍珠作为箭的载荷"}
+        ));
+        add(Config.smooth_packed_ice_bricks, new Translation(
+                new String[] {"en_us", "zh_cn"},
+                new String[] {"Make packed ice bricks series smooth", "使浮冰砖系列变滑"}
         ));
         add(Config.chiseled_bookshelf_provide_enchantment_power, new Translation(
                 new String[] {"en_us", "zh_cn"},

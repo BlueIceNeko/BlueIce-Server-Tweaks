@@ -1,28 +1,21 @@
 package top.blueicemiaow.blueiceservertweaks;
 
 import net.fabricmc.api.ModInitializer;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
+import net.fabricmc.loader.api.FabricLoader;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import top.blueicemiaow.blueiceservertweaks.api.Config;
+import top.blueicemiaow.blueiceservertweaks.api.Constants;
+import top.blueicemiaow.blueiceservertweaks.api.Entrypoint;
 import top.blueicemiaow.blueiceservertweaks.api.LoggerWrapper;
 import top.blueicemiaow.blueiceservertweaks.tools.ConfigHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.Register;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 
-import java.util.HashMap;
-import java.util.UUID;
-
 public class BlueIceServerTweaks implements ModInitializer {
-    public static final String MODID = "blueice_server_tweaks";
     public static final Logger LOGGER = LogManager.getLogger();
-    public static final String PREFIX = "BIST";
-    public static final LoggerWrapper WRAPPER = new LoggerWrapper(LOGGER, PREFIX);
-    public static final String WILDCARD = "*";
+    public static final LoggerWrapper WRAPPER = Constants.WRAPPER;
+    public static final String ENTRYPOINT = Constants.ENTRYPOINT;
 
     public static Config config = null;
 
@@ -30,6 +23,7 @@ public class BlueIceServerTweaks implements ModInitializer {
     public void onInitialize() {
         LOGGER.info("Initializing BlueIce Server Tweaks...");
         TranslationHelper.init();
+        FabricLoader.getInstance().getEntrypointContainers(ENTRYPOINT, Entrypoint.class).forEach(container -> container.getEntrypoint().onEntrypointLoad());
         ConfigHelper.read();
         WRAPPER.info(TranslationHelper.get("read_config"));
         Register.commands();

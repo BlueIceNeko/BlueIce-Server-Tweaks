@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.inventory.EnchantmentMenu;
@@ -25,7 +25,6 @@ import top.blueicemiaow.blueiceservertweaks.api.References;
 import top.blueicemiaow.blueiceservertweaks.api.Tags;
 import top.blueicemiaow.blueiceservertweaks.tools.ConfigHelper;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Mixin(EnchantmentMenu.class)
@@ -37,7 +36,7 @@ public abstract class EnchantmentMenuMixin {
                     target = "Lnet/minecraft/world/item/ItemStack;is(Ljava/lang/Object;)Z"
             )
     )
-    private void getEnchantmentList(RegistryAccess access, ItemStack itemStack, int slot, int enchantmentCost, CallbackInfoReturnable<List<EnchantmentInstance>> cir, @Local(name = "list") List<EnchantmentInstance> list) {
+    private void getEnchantmentList(HolderGetter.Provider access, ItemStack itemStack, int slot, int enchantmentCost, CallbackInfoReturnable<List<EnchantmentInstance>> cir, @Local(name = "list") List<EnchantmentInstance> list) {
         if (ConfigHelper.get(Config.enhanced_enchanting_exclusion)) {
             list.removeIf(enchantment -> enchantment.enchantment().is(Tags.EXCLUDED));
         }
