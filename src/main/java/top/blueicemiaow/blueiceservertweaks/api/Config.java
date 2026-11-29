@@ -10,11 +10,15 @@ import java.util.Set;
 
 public class Config {
     public Config(
-            HashMap<String, Boolean> functions,
+            Map<String, Boolean> functions,
             String language
     ) {
-        this.functions = functions;
+        this.functions = new HashMap<>(functions);
         this.language = language;
+    }
+
+    public Config(Config config) {
+        this(config.functions, config.language);
     }
 
     public static final String enhanced_can_disable_shield = "enhanced_can_disable_shield";
@@ -163,4 +167,12 @@ public class Config {
     }
 
     public String language;
+
+    public static boolean register(String function, boolean enabled) {
+        if (defaultConfig.has(function)) {
+            return false;
+        }
+        defaultConfig.set(function, enabled);
+        return true;
+    }
 }

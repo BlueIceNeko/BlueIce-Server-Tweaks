@@ -16,6 +16,18 @@ public class TranslationHelper {
                 new String[] {"en_us", "zh_cn"},
                 new String[] {"Config written.", "配置已写入。"}
         ));
+        add("load_entrypoint", new Translation(
+                new String[] {"en_us", "zh_cn"},
+                new String[] {"Entrypoint loaded: ", "入口点已加载："}
+        ));
+        add("fail_entrypoint", new Translation(
+                new String[] {"en_us", "zh_cn"},
+                new String[] {"Entrypoint failed to load: ", "入口点加载失败："}
+        ));
+        add("load_entrypoints", new Translation(
+                new String[] {"en_us", "zh_cn"},
+                new String[] {"All entrypoints loaded, count: ", "全部入口点已加载，数量："}
+        ));
         add("register_commands", new Translation(
                 new String[] {"en_us", "zh_cn"},
                 new String[] {"Commands registered.", "命令已注册。"}

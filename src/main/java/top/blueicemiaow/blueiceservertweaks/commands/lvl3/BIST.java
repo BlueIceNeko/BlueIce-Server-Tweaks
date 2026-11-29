@@ -17,24 +17,18 @@ import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 
 public class BIST {
-    private static final String SET = "set";
-    private static final String UPDATE = "update";
-    private static final String GET = "get";
-    private static final String ENABLED = "enabled";
-    private static final String LANGUAGE = "language";
-
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {
-        LiteralArgumentBuilder<CommandSourceStack> builder = Commands.literal("bist").requires(Commands.hasPermission(PermissionHelper.ADMINS)).then(Commands.literal(LANGUAGE).then(Commands.argument(LANGUAGE, StringArgument.word()).executes(arguments -> {
-            BlueIceServerTweaks.config.language = StringArgument.getString(arguments, LANGUAGE);
+        LiteralArgumentBuilder<CommandSourceStack> builder = Commands.literal("bist").requires(Commands.hasPermission(PermissionHelper.ADMINS)).then(Commands.literal("language").then(Commands.argument("language", StringArgument.word()).executes(arguments -> {
+            BlueIceServerTweaks.config.language = StringArgument.getString(arguments, "language");
             ConfigHelper.write();
-            CommandHelper.log(arguments, "%s%s%s".formatted(LANGUAGE, TranslationHelper.get(SET), BlueIceServerTweaks.config.language), TranslationHelper.get(UPDATE));
+            CommandHelper.log(arguments, "language%s%s".formatted(TranslationHelper.get("set"), BlueIceServerTweaks.config.language), TranslationHelper.get("update"));
             return 0;
         }))).then(Commands.literal("reload").executes(arguments -> {
             ConfigHelper.read();
-            CommandHelper.log(arguments, TranslationHelper.get("read_config"), TranslationHelper.get(UPDATE));
+            CommandHelper.log(arguments, TranslationHelper.get("read_config"), TranslationHelper.get("update"));
             return 0;
-        })).then(Commands.literal(Constants.WILDCARD).then(Commands.argument(ENABLED, BooleanArgument.bool()).executes(arguments -> {
-            boolean enabled = BooleanArgument.getBool(arguments, ENABLED);
+        })).then(Commands.literal(Constants.WILDCARD).then(Commands.argument("enabled", BooleanArgument.bool()).executes(arguments -> {
+            boolean enabled = BooleanArgument.getBool(arguments, "enabled");
             for (String function : Config.defaultConfig.functions.keySet()) {
                 set(arguments, function, enabled);
             }
@@ -42,10 +36,10 @@ public class BIST {
         })));
         for (String function : Config.defaultConfig.functions.keySet()) {
             builder.then(Commands.literal(function).executes(arguments -> {
-                CommandHelper.log(arguments, "%s(%s)%s%b".formatted(TranslationHelper.get(function), function, TranslationHelper.get(GET), ConfigHelper.get(function)));
+                CommandHelper.log(arguments, "%s(%s)%s%b".formatted(TranslationHelper.get(function), function, TranslationHelper.get("get"), ConfigHelper.get(function)));
                 return 0;
-            }).then(Commands.argument(ENABLED, BooleanArgument.bool()).executes(arguments -> {
-                set(arguments, function, BooleanArgument.getBool(arguments, ENABLED));
+            }).then(Commands.argument("enabled", BooleanArgument.bool()).executes(arguments -> {
+                set(arguments, function, BooleanArgument.getBool(arguments, "enabled"));
                 return 0;
             })));
         }
@@ -55,7 +49,7 @@ public class BIST {
     public static void set(CommandContext<CommandSourceStack> arguments, String function, boolean enabled) {
         ConfigHelper.set(function, enabled);
         ConfigHelper.write();
-        CommandHelper.log(arguments, "%s(%s)%s%b".formatted(TranslationHelper.get(function), function, TranslationHelper.get(SET), ConfigHelper.get(function)), TranslationHelper.get(UPDATE));
+        CommandHelper.log(arguments, "%s(%s)%s%b".formatted(TranslationHelper.get(function), function, TranslationHelper.get("set"), ConfigHelper.get(function)), TranslationHelper.get("update"));
         if (Config.experiments.contains(function)) {
             CommandHelper.log(arguments, TranslationHelper.get("experiment"));
         }

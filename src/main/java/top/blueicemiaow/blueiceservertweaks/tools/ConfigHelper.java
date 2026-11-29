@@ -1,5 +1,6 @@
 package top.blueicemiaow.blueiceservertweaks.tools;
 
+import com.google.gson.JsonSyntaxException;
 import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
 import top.blueicemiaow.blueiceservertweaks.api.Config;
 import top.blueicemiaow.blueiceservertweaks.api.Constants;
@@ -10,11 +11,13 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class ConfigHelper {
-    public static final String PREFIX = "config";
-    public static final String CFG = "config/bist.json";
-    public static final String CFG_CREATE_FATAL = "Unable to create config file!";
-    public static final String CFG_READ_FATAL = "Unable to read config file!";
-    public static final String CFG_WRITE_FATAL = "Unable to write config file!";
+    public static final Path DIR = Paths.get("config");
+    public static final Path FILE = DIR.resolve("bist.json");
+
+    public static final String CFG_CREATE_ERROR = "Unable to create config file!";
+    public static final String CFG_READ_ERROR = "Unable to read config file!";
+    public static final String CFG_WRITE_ERROR = "Unable to write config file!";
+    public static final String CFG_PARSE_ERROR = "Unable to parse config file!";
 
     public static boolean get(String function) {
         return BlueIceServerTweaks.config != null && BlueIceServerTweaks.config.get(function);
@@ -24,61 +27,44 @@ public class ConfigHelper {
         BlueIceServerTweaks.config.set(function, enabled);
     }
 
-    public static void read() {
-        Path path = Paths.get(PREFIX);
-        if (!Files.exists(path)) {
-            try {
-                Files.createDirectory(path);
-            } catch (IOException e) {
-                Constants.WRAPPER.error(CFG_CREATE_FATAL);
-                e.printStackTrace();
-                return;
-            }
-        }
-        Path file = Paths.get(CFG);
-        if (!Files.exists(file)) {
-            BlueIceServerTweaks.config = Config.defaultConfig;
-            write();
-        }
-        String json;
+    public static Config read() {
+        Config config;
         try {
-            json = Files.readString(file);
+            config = Constants.GSON.fromJson(Files.readString(FILE), Config.class);
         } catch (IOException e) {
-            Constants.WRAPPER.fatal(CFG_READ_FATAL);
+            Constants.WRAPPER.error(CFG_READ_ERROR);
             e.printStackTrace();
-            throw new RuntimeException(CFG_READ_FATAL);
+            config = new Config(Config.defaultConfig);
+        } catch (JsonSyntaxException e) {
+            Constants.WRAPPER.error(CFG_PARSE_ERROR);
+            e.printStackTrace();
+            config = new Config(Config.defaultConfig);
         }
-        BlueIceServerTweaks.config = Constants.GSON.fromJson(json, Config.class);
+        return BlueIceServerTweaks.config = config;
     }
 
     public static void write() {
-        Path path = Paths.get(PREFIX);
-        if (!Files.exists(path)) {
+        try {
+            Files.createDirectories(DIR);
+        } catch (IOException e) {
+            Constants.WRAPPER.error(CFG_CREATE_ERROR);
+            e.printStackTrace();
+            return;
+        }
+        if (!Files.exists(FILE)) {
             try {
-                Files.createDirectory(path);
+                Files.createFile(FILE);
             } catch (IOException e) {
-                Constants.WRAPPER.error(CFG_CREATE_FATAL);
+                Constants.WRAPPER.error(CFG_CREATE_ERROR);
                 e.printStackTrace();
                 return;
             }
         }
-        Path file = Paths.get(CFG);
-        if (!Files.exists(file)) {
-            try {
-                Files.createFile(file);
-            } catch (IOException e) {
-                Constants.WRAPPER.fatal(CFG_CREATE_FATAL);
-                e.printStackTrace();
-                throw new RuntimeException(CFG_CREATE_FATAL);
-            }
-        }
-        String json = Constants.GSON.toJson(BlueIceServerTweaks.config);
         try {
-            Files.writeString(file, json);
+            Files.writeString(FILE, Constants.GSON.toJson(BlueIceServerTweaks.config));
         } catch (IOException e) {
-            Constants.WRAPPER.fatal(CFG_WRITE_FATAL);
+            Constants.WRAPPER.error(CFG_WRITE_ERROR);
             e.printStackTrace();
-            throw new RuntimeException(CFG_WRITE_FATAL);
         }
     }
 }

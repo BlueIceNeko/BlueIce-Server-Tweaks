@@ -1,5 +1,6 @@
 package top.blueicemiaow.blueiceservertweaks.api;
 
+import net.fabricmc.loader.api.entrypoint.EntrypointContainer;
 import net.minecraft.core.BlockPos;
 import top.blueicemiaow.blueiceservertweaks.gameplay.FletchingTable;
 
@@ -17,17 +18,17 @@ public class References {
     public static final HashMap<BlockPos, Integer> bookCounts = new HashMap<>();
 
     // Static
-    public static final HashSet<String> commands = new HashSet<>(Set.of(
-            "compass",
-            "craft",
-            "fly",
-            "goto",
-            "hat",
-            "head",
-            "k",
-            "name",
-            "painting",
-            "sudo"
+    public static final HashMap<String, Boolean> defaultPermissions = new HashMap<>(Map.ofEntries(
+            Map.entry("compass",  false),
+            Map.entry("craft",    false),
+            Map.entry("fly",      false),
+            Map.entry("goto",     false),
+            Map.entry("hat",      false),
+            Map.entry("head",     false),
+            Map.entry("k",        false),
+            Map.entry("name",     false),
+            Map.entry("painting", false),
+            Map.entry("sudo",     false)
     ));
     public static final HashMap<String, FletchingTable.Stew> stews = new HashMap<>(Map.ofEntries(
             Map.entry("minecraft:night_vision",         new FletchingTable.Stew("minecraft:night_vision",    3600)),
@@ -63,4 +64,5 @@ public class References {
             Map.entry("minecraft:infested",             new FletchingTable.Stew("minecraft:infested",        3600))
     ));
     public static final HashMap<String, Translation> translations = new HashMap<>();
+    public static final HashSet<EntrypointContainer<Entrypoint>> entrypoints = new HashSet<>();
 }
