@@ -19,7 +19,7 @@ public class G {
             if (arguments.getSource().getEntity() instanceof ServerPlayer player) {
                 ItemInput item = ItemArgument.getItem(arguments, "item");
                 player.getInventory().add(item.createItemStack(new ItemStack(item.item()).getMaxStackSize()));
-                BlueIceServerTweaks.WRAPPER.info("%s%s%s".formatted(CommandHelper.getEntityInfos(player), TranslationHelper.get("g"), item.item().getRegisteredName()));
+                BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("g", CommandHelper.getEntityInfos(player), item.item().getRegisteredName()));
             }
             return 0;
         })));

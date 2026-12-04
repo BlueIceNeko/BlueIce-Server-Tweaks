@@ -21,7 +21,7 @@ public class Goto {
         player.setYRot(yaw);
         player.setXRot(pitch);
         player.connection.teleport(x, y, z, yaw, pitch);
-        BlueIceServerTweaks.WRAPPER.info("%s%s%s".formatted(CommandHelper.getEntityInfos(player), TranslationHelper.get("goto"), CommandHelper.getLocationString(x, y, z)));
+        BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("goto", CommandHelper.getEntityInfos(player), CommandHelper.getLocationString(x, y, z)));
     }
 
     public static void run(ServerPlayer player, double x, double y, double z) {

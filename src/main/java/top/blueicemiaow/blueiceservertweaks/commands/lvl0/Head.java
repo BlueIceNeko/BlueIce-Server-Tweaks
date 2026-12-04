@@ -24,7 +24,7 @@ public class Head {
                 head.set(DataComponents.PROFILE, ResolvableProfile.createUnresolved(name));
                 head.setCount(1);
                 player.getInventory().add(head);
-                BlueIceServerTweaks.WRAPPER.info("%s%s%s".formatted(CommandHelper.getEntityInfos(player), name, TranslationHelper.get("get_head")));
+                BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("get_head", CommandHelper.getEntityInfos(player), name));
             }
             return 0;
         })));

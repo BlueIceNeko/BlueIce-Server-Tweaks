@@ -29,10 +29,10 @@ public class Fly {
         if (!player.isCreative()) {
             player.getAbilities().mayfly = enabled;
             if (enabled) {
-                BlueIceServerTweaks.WRAPPER.info("%s%s".formatted(CommandHelper.getEntityInfos(player), TranslationHelper.get("fly_enabled")));
+                BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("fly_enabled", CommandHelper.getEntityInfos(player)));
             } else {
                 player.getAbilities().flying = false;
-                BlueIceServerTweaks.WRAPPER.info("%s%s".formatted(CommandHelper.getEntityInfos(player), TranslationHelper.get("fly_disabled")));
+                BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("fly_disabled", CommandHelper.getEntityInfos(player)));
             }
             player.onUpdateAbilities();
         }

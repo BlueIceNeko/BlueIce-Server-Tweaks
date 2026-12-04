@@ -39,6 +39,6 @@ public class GM {
     }
 
     public static void log(ServerPlayer player, GameType gamemode) {
-        BlueIceServerTweaks.WRAPPER.info("%s%s%s".formatted(CommandHelper.getEntityInfos(player), TranslationHelper.get("gm"), gamemode.getName()));
+        BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("gm", CommandHelper.getEntityInfos(player), gamemode.getName()));
     }
 }

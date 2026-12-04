@@ -15,6 +15,7 @@ import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Optional;
 
 public class GetInfos {
@@ -44,11 +45,11 @@ public class GetInfos {
                 unit = "MHz";
             }
         }
-        return "%s\n%s%s\n%s%d/%d/%d\n%s%.2f%s".formatted(
+        return "%s\n%s\n%s\n%s".formatted(
                 TranslationHelper.get("cpu"),
-                TranslationHelper.get("name"), cpu.getProcessorIdentifier().getName(),
-                TranslationHelper.get("core"), cpu.getPhysicalPackageCount(), cpu.getPhysicalProcessorCount(), cpu.getLogicalProcessorCount(),
-                TranslationHelper.get("freq"), 1d * cpu.getMaxFreq() / multiplier, unit
+                TranslationHelper.format("name", cpu.getProcessorIdentifier().getName()),
+                TranslationHelper.format("core", cpu.getPhysicalPackageCount(), cpu.getPhysicalProcessorCount(), cpu.getLogicalProcessorCount()),
+                TranslationHelper.format("freq", 1d * cpu.getMaxFreq() / multiplier, unit)
         );
     }
 
@@ -78,11 +79,11 @@ public class GetInfos {
                 unit = "h";
             }
         }
-        return "%s\n%s%s\n%s%s\n%s%.2f%s".formatted(
+        return "%s\n%s\n%s\n%s".formatted(
                 TranslationHelper.get("os"),
-                TranslationHelper.get("name"), os.getFamily(),
-                TranslationHelper.get("version"), os.getVersionInfo().toString(),
-                TranslationHelper.get("uptime"), 1d * os.getSystemUptime() / multiplier, unit
+                TranslationHelper.format("name", os.getFamily()),
+                TranslationHelper.format("version", os.getVersionInfo().toString()),
+                TranslationHelper.format("uptime", 1d * os.getSystemUptime() / multiplier, unit)
         );
     }
 
@@ -116,27 +117,28 @@ public class GetInfos {
                 unit = "MiB";
             }
         }
-        return "%s\n%s%.2f%s\n%s%.2f%s\n%s%.2f%s\n%s%.2f%s\n%s%.2f%c".formatted(
+        return "%s\n%s\n%s\n%s\n%s\n%s".formatted(
                 TranslationHelper.get("mem"),
-                TranslationHelper.get("max"), 1d * max / multiplier, unit,
-                TranslationHelper.get("total"), 1d * total / multiplier, unit,
-                TranslationHelper.get("free"), 1d * free / multiplier, unit,
-                TranslationHelper.get("used"), 1d * used / multiplier, unit,
-                TranslationHelper.get("percentage"), 100d * used / total, '%'
+                TranslationHelper.format("max", 1d * max / multiplier, unit),
+                TranslationHelper.format("total", 1d * total / multiplier, unit),
+                TranslationHelper.format("free", 1d * free / multiplier, unit),
+                TranslationHelper.format("used", 1d * used / multiplier, unit),
+                TranslationHelper.format("percentage", 100d * used / total)
         );
     }
 
     public static String jvm() {
-        return "%s\n%s%s\n%s%s\n%s%s".formatted(
+        return "%s\n%s\n%s\n%s".formatted(
                 TranslationHelper.get("jvm"),
-                TranslationHelper.get("name"), System.getProperty("java.vm.name"),
-                TranslationHelper.get("version"), System.getProperty("java.version"),
-                TranslationHelper.get("vendor"), System.getProperty("java.vendor")
+                TranslationHelper.format("name", System.getProperty("java.vm.name")),
+                TranslationHelper.format("version", System.getProperty("java.version")),
+                TranslationHelper.format("vendor", System.getProperty("java.vendor"))
         );
     }
 
     public static String mc() {
-        return "%s\n%s\n%s\n%s\n%s".formatted(TranslationHelper.get("mc"),
+        return "%s\n%s\n%s\n%s\n%s".formatted(
+                TranslationHelper.get("mc"),
                 mc("minecraft", "Minecraft"),
                 mc("fabricloader", "Fabric Loader"),
                 mc("fabric-api", "Fabric API"),
@@ -150,12 +152,10 @@ public class GetInfos {
     }
 
     public static String mods() {
-        ArrayList<ModContainer> mods = new ArrayList<>(FabricLoader.getInstance().getAllMods());
-        StringBuilder r = new StringBuilder();
-        for (ModContainer mod : mods) {
-            r.append("%s %s\n".formatted(mod.getMetadata().getId(), mod.getMetadata().getVersion().getFriendlyString()));
-        }
-        return "%s\n%s%s%d".formatted(TranslationHelper.get("mods"), r.toString(), TranslationHelper.get("count"), mods.size());
+        StringBuilder sb = new StringBuilder();
+        Collection<ModContainer> mods = FabricLoader.getInstance().getAllMods();
+        mods.forEach(mod -> sb.append("%s %s\n".formatted(mod.getMetadata().getId(), mod.getMetadata().getVersion().getFriendlyString())));
+        return "%s\n%s%s".formatted(TranslationHelper.get("mods"), sb.toString(), TranslationHelper.format("count", mods.size()));
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {

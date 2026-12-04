@@ -26,19 +26,18 @@ public class BlueIceServerTweaks implements ModInitializer {
         TranslationHelper.init();
         ConfigHelper.read();
         WRAPPER.info(TranslationHelper.get("read_config"));
-        List<EntrypointContainer<Entrypoint>> containers = FabricLoader.getInstance().getEntrypointContainers(ENTRYPOINT, Entrypoint.class);
-        containers.forEach(container -> {
+        FabricLoader.getInstance().getEntrypointContainers(ENTRYPOINT, Entrypoint.class).forEach(container -> {
             ModMetadata mod = container.getProvider().getMetadata();
             try {
                 container.getEntrypoint().onEntrypointLoad();
                 References.entrypoints.add(container);
-                WRAPPER.info("%s%s(%s)%s%s".formatted(TranslationHelper.get("load_entrypoint"), mod.getName(), mod.getId(), TranslationHelper.get("of"), container.getDefinition()));
+                WRAPPER.info(TranslationHelper.format("load_entrypoint", mod.getName(), mod.getId(), container.getDefinition()));
             } catch (Exception e) {
-                WRAPPER.warn("%s%s(%s)%s%s".formatted(TranslationHelper.get("fail_entrypoint"), mod.getName(), mod.getId(), TranslationHelper.get("of"), container.getDefinition()));
+                WRAPPER.warn(TranslationHelper.format("fail_entrypoint", mod.getName(), mod.getId(), container.getDefinition()));
             }
         });
         if (!References.entrypoints.isEmpty()) {
-            WRAPPER.info("%s%d".formatted(TranslationHelper.get("load_entrypoints"), References.entrypoints.size()));
+            WRAPPER.info(TranslationHelper.format("load_entrypoints", References.entrypoints.size()));
         }
         Register.commands();
         WRAPPER.info(TranslationHelper.get("register_commands"));

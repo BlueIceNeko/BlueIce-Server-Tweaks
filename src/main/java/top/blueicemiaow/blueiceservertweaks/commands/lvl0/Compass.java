@@ -27,12 +27,12 @@ public class Compass {
         if (player.getMainHandItem().is(Items.COMPASS)) {
             String locationString = CommandHelper.getLocationString(location);
             player.getMainHandItem().set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(GlobalPos.of(player.level().dimension(), location)), false));
-            player.getMainHandItem().set(DataComponents.LORE, new ItemLore(Arrays.asList(Component.literal(TranslationHelper.get("location") + locationString))));
+            player.getMainHandItem().set(DataComponents.LORE, new ItemLore(Arrays.asList(Component.literal(TranslationHelper.format("location", locationString)))));
             if (name != null) {
                 player.getMainHandItem().set(DataComponents.CUSTOM_NAME, Component.literal(name));
             }
             player.getInventory().setChanged();
-            BlueIceServerTweaks.WRAPPER.info("%s%s%s".formatted(CommandHelper.getEntityInfos(player), TranslationHelper.get("get"), locationString));
+            BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("get_compass", CommandHelper.getEntityInfos(player), locationString));
         }
     }
 

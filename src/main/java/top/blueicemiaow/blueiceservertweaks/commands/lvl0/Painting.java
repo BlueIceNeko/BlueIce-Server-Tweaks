@@ -36,7 +36,7 @@ public class Painting {
                 painting.set(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityTypes.PAINTING, nbt));
                 painting.setCount(1);
                 player.getInventory().add(painting);
-                BlueIceServerTweaks.WRAPPER.info("%s%s%s".formatted(CommandHelper.getEntityInfos(player), TranslationHelper.get("get_painting"), id));
+                BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("get_painting", CommandHelper.getEntityInfos(player), id));
             }
             return 0;
         })));

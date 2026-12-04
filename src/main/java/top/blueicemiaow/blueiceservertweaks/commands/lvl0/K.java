@@ -24,7 +24,7 @@ public class K {
                 if (map.containsKey(uuid)) {
                     map.remove(uuid);
                     player.kill(player.level());
-                    BlueIceServerTweaks.WRAPPER.info("%s%s".formatted(CommandHelper.getEntityInfos(player), TranslationHelper.get("killed")));
+                    BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("killed", CommandHelper.getEntityInfos(player)));
                 } else {
                     map.put(uuid, 100);
                     player.sendSystemMessage(Component.literal(TranslationHelper.get("tick")), false);

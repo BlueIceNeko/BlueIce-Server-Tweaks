@@ -28,7 +28,7 @@ public class SetPermission {
                     PermissionHelper.set(player, permission, enabled);
                 }
                 PermissionHelper.write(player);
-                CommandHelper.log(arguments, "%s%s%s%b".formatted(CommandHelper.getEntityInfos(player), TranslationHelper.get("of_all"), TranslationHelper.get("set"), enabled), TranslationHelper.get("update_permission"));
+                CommandHelper.log(arguments, TranslationHelper.format("set_permissions", CommandHelper.getEntityInfos(player), enabled), TranslationHelper.get("update_permission"));
             }
             return 0;
         })));
@@ -36,7 +36,7 @@ public class SetPermission {
             builder.then(Commands.literal(permission).executes(arguments -> {
                 Collection<ServerPlayer> players = EntityArgument.getPlayers(arguments, "player");
                 for (ServerPlayer player : players) {
-                    CommandHelper.log(arguments, "%s%s%s%s%b".formatted(CommandHelper.getEntityInfos(player), TranslationHelper.get("of"), permission, TranslationHelper.get("get"), PermissionHelper.get(player, permission)));
+                    CommandHelper.log(arguments, TranslationHelper.format("get_permission", CommandHelper.getEntityInfos(player), permission, PermissionHelper.get(player, permission)));
                 }
                 return 0;
             }).then(Commands.argument("enabled", BooleanArgument.bool()).executes(arguments -> {
@@ -44,7 +44,7 @@ public class SetPermission {
                 boolean enabled = BooleanArgument.getBool(arguments, "enabled");
                 for (ServerPlayer player : players) {
                     PermissionHelper.set(player, permission, enabled);
-                    CommandHelper.log(arguments, "%s%s%s%s%b".formatted(CommandHelper.getEntityInfos(player), TranslationHelper.get("of"), permission, TranslationHelper.get("set"), enabled), TranslationHelper.get("update_permission"));
+                    CommandHelper.log(arguments, TranslationHelper.format("set_permission", CommandHelper.getEntityInfos(player), permission, enabled), TranslationHelper.get("update_permission"));
                 }
                 return 0;
             })));
