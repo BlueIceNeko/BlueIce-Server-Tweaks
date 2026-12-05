@@ -8,7 +8,7 @@ import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameType;
-import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
+import top.blueicemiaow.blueiceservertweaks.api.Constants;
 import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
@@ -39,6 +39,6 @@ public class GM {
     }
 
     public static void log(ServerPlayer player, GameType gamemode) {
-        BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("gm", CommandHelper.getEntityInfos(player), gamemode.getName()));
+        Constants.WRAPPER.info(TranslationHelper.format("gm", CommandHelper.getEntityInfos(player), gamemode.getName()));
     }
 }

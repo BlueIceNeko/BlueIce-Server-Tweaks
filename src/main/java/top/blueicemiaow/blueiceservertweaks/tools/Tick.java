@@ -7,7 +7,9 @@ import top.blueicemiaow.blueiceservertweaks.api.References;
 import java.util.HashMap;
 import java.util.UUID;
 
-public class Tick {
+public final class Tick {
+    private Tick() {}
+
     public static void update(HashMap<UUID, Integer> map, UUID uuid) {
         if (map.containsKey(uuid)) {
             map.replace(uuid, map.get(uuid) - 1);

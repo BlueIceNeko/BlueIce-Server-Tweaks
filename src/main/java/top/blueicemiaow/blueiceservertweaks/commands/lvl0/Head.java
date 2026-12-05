@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.block.Blocks;
-import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
+import top.blueicemiaow.blueiceservertweaks.api.Constants;
 import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
@@ -24,7 +24,7 @@ public class Head {
                 head.set(DataComponents.PROFILE, ResolvableProfile.createUnresolved(name));
                 head.setCount(1);
                 player.getInventory().add(head);
-                BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("get_head", CommandHelper.getEntityInfos(player), name));
+                Constants.WRAPPER.info(TranslationHelper.format("get_head", CommandHelper.getEntityInfos(player), name));
             }
             return 0;
         })));

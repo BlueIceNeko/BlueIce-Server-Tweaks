@@ -6,7 +6,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.server.level.ServerPlayer;
-import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
+import top.blueicemiaow.blueiceservertweaks.api.Constants;
 import top.blueicemiaow.blueiceservertweaks.api.References;
 import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
@@ -29,10 +29,10 @@ public class Fly {
         if (!player.isCreative()) {
             player.getAbilities().mayfly = enabled;
             if (enabled) {
-                BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("fly_enabled", CommandHelper.getEntityInfos(player)));
+                Constants.WRAPPER.info(TranslationHelper.format("fly_enabled", CommandHelper.getEntityInfos(player)));
             } else {
                 player.getAbilities().flying = false;
-                BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("fly_disabled", CommandHelper.getEntityInfos(player)));
+                Constants.WRAPPER.info(TranslationHelper.format("fly_disabled", CommandHelper.getEntityInfos(player)));
             }
             player.onUpdateAbilities();
         }

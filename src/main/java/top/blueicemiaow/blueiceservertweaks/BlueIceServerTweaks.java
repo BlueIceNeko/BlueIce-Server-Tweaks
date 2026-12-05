@@ -15,8 +15,6 @@ import java.util.List;
 
 public class BlueIceServerTweaks implements ModInitializer {
     public static final Logger LOGGER = LogManager.getLogger();
-    public static final LoggerWrapper WRAPPER = Constants.WRAPPER;
-    public static final String ENTRYPOINT = Constants.ENTRYPOINT;
 
     public static Config config = null;
 
@@ -25,27 +23,27 @@ public class BlueIceServerTweaks implements ModInitializer {
         LOGGER.info("Initializing BlueIce Server Tweaks...");
         TranslationHelper.init();
         ConfigHelper.read();
-        WRAPPER.info(TranslationHelper.get("read_config"));
-        FabricLoader.getInstance().getEntrypointContainers(ENTRYPOINT, Entrypoint.class).forEach(container -> {
+        Constants.WRAPPER.info(TranslationHelper.get("read_config"));
+        FabricLoader.getInstance().getEntrypointContainers(Constants.ENTRYPOINT, Entrypoint.class).forEach(container -> {
             ModMetadata mod = container.getProvider().getMetadata();
             try {
                 container.getEntrypoint().onEntrypointLoad();
                 References.entrypoints.add(container);
-                WRAPPER.info(TranslationHelper.format("load_entrypoint", mod.getName(), mod.getId(), container.getDefinition()));
+                Constants.WRAPPER.info(TranslationHelper.format("load_entrypoint", mod.getName(), mod.getId(), container.getDefinition()));
             } catch (Exception e) {
-                WRAPPER.warn(TranslationHelper.format("fail_entrypoint", mod.getName(), mod.getId(), container.getDefinition()));
+                Constants.WRAPPER.warn(TranslationHelper.format("fail_entrypoint", mod.getName(), mod.getId(), container.getDefinition()));
             }
         });
         if (!References.entrypoints.isEmpty()) {
-            WRAPPER.info(TranslationHelper.format("load_entrypoints", References.entrypoints.size()));
+            Constants.WRAPPER.info(TranslationHelper.format("load_entrypoints", References.entrypoints.size()));
         }
         Register.commands();
-        WRAPPER.info(TranslationHelper.get("register_commands"));
+        Constants.WRAPPER.info(TranslationHelper.get("register_commands"));
         Register.events();
-        WRAPPER.info(TranslationHelper.get("register_events"));
+        Constants.WRAPPER.info(TranslationHelper.get("register_events"));
         Register.tick();
-        WRAPPER.info(TranslationHelper.get("register_tick"));
+        Constants.WRAPPER.info(TranslationHelper.get("register_tick"));
         Register.post();
-        WRAPPER.info(TranslationHelper.get("register_post"));
+        Constants.WRAPPER.info(TranslationHelper.get("register_post"));
     }
 }

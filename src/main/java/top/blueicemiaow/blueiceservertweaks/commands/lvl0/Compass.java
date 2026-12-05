@@ -14,7 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.LodestoneTracker;
-import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
+import top.blueicemiaow.blueiceservertweaks.api.Constants;
 import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
@@ -32,7 +32,7 @@ public class Compass {
                 player.getMainHandItem().set(DataComponents.CUSTOM_NAME, Component.literal(name));
             }
             player.getInventory().setChanged();
-            BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("get_compass", CommandHelper.getEntityInfos(player), locationString));
+            Constants.WRAPPER.info(TranslationHelper.format("get_compass", CommandHelper.getEntityInfos(player), locationString));
         }
     }
 

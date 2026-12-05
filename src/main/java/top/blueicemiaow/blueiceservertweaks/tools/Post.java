@@ -9,7 +9,9 @@ import net.minecraft.world.level.gamerules.GameRules;
 import top.blueicemiaow.blueiceservertweaks.mixins.BlockBehaviourMixin;
 import top.blueicemiaow.blueiceservertweaks.mixins.GossipTypeMixin;
 
-public class Post {
+public final class Post {
+    private Post() {}
+
     public static void majorPositive(ServerLevel level, boolean enabled) {
         GossipTypeMixin majorPositive = (GossipTypeMixin) (Object) GossipType.MAJOR_POSITIVE;
         int value = enabled ? 100 : 20;

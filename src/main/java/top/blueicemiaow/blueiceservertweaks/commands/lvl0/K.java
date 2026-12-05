@@ -6,7 +6,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
+import top.blueicemiaow.blueiceservertweaks.api.Constants;
 import top.blueicemiaow.blueiceservertweaks.api.References;
 import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
@@ -24,7 +24,7 @@ public class K {
                 if (map.containsKey(uuid)) {
                     map.remove(uuid);
                     player.kill(player.level());
-                    BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("killed", CommandHelper.getEntityInfos(player)));
+                    Constants.WRAPPER.info(TranslationHelper.format("killed", CommandHelper.getEntityInfos(player)));
                 } else {
                     map.put(uuid, 100);
                     player.sendSystemMessage(Component.literal(TranslationHelper.get("tick")), false);

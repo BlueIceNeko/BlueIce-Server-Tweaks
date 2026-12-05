@@ -10,7 +10,7 @@ import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
+import top.blueicemiaow.blueiceservertweaks.api.Constants;
 import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
@@ -21,7 +21,7 @@ public class Goto {
         player.setYRot(yaw);
         player.setXRot(pitch);
         player.connection.teleport(x, y, z, yaw, pitch);
-        BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("goto", CommandHelper.getEntityInfos(player), CommandHelper.getLocationString(x, y, z)));
+        Constants.WRAPPER.info(TranslationHelper.format("goto", CommandHelper.getEntityInfos(player), CommandHelper.getLocationString(x, y, z)));
     }
 
     public static void run(ServerPlayer player, double x, double y, double z) {

@@ -6,7 +6,9 @@ import top.blueicemiaow.blueiceservertweaks.gameplay.FletchingTable;
 
 import java.util.*;
 
-public class References {
+public final class References {
+    private References() {}
+
     // Dynamic
     public static final HashMap<UUID, HashMap<String, Boolean>> permissions = new HashMap<>();
     public static final HashMap<String, LoggerWrapper> wrappers = new HashMap<>();

@@ -14,7 +14,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.TypedEntityData;
-import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
+import top.blueicemiaow.blueiceservertweaks.api.Constants;
 import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
@@ -36,7 +36,7 @@ public class Painting {
                 painting.set(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityTypes.PAINTING, nbt));
                 painting.setCount(1);
                 player.getInventory().add(painting);
-                BlueIceServerTweaks.WRAPPER.info(TranslationHelper.format("get_painting", CommandHelper.getEntityInfos(player), id));
+                Constants.WRAPPER.info(TranslationHelper.format("get_painting", CommandHelper.getEntityInfos(player), id));
             }
             return 0;
         })));

@@ -7,7 +7,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 
-public class Tags {
+public final class Tags {
+    private Tags() {}
+
     public static final TagKey<Block>       EMPTY_BLOCK = TagKey.create(Registries.BLOCK,                getIdentifier("empty"));
     public static final TagKey<Block>       ENCHANTMENT_POWER_PROVIDER = TagKey.create(Registries.BLOCK, getIdentifier("enchantment_power_provider"));
     public static final TagKey<Block>       COLLECTABLE = TagKey.create(Registries.BLOCK,                getIdentifier("collectable"));

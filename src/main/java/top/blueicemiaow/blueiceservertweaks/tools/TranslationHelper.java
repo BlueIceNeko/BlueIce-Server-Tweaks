@@ -7,7 +7,9 @@ import top.blueicemiaow.blueiceservertweaks.api.Translation;
 
 import java.text.MessageFormat;
 
-public class TranslationHelper {
+public final class TranslationHelper {
+    private TranslationHelper() {}
+
     public static void init() {
         // Base
         add("read_config", new Translation(

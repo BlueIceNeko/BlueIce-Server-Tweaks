@@ -4,7 +4,9 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
 
-public class Constants {
+public final class Constants {
+    private Constants() {}
+
     public static final String MODID = "blueice_server_tweaks";
     public static final String PREFIX = "BIST";
     public static final String ENTRYPOINT = "bist";

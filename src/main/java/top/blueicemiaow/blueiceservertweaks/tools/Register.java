@@ -11,7 +11,9 @@ import top.blueicemiaow.blueiceservertweaks.commands.lvl2.*;
 import top.blueicemiaow.blueiceservertweaks.commands.lvl3.*;
 import top.blueicemiaow.blueiceservertweaks.gameplay.*;
 
-public class Register {
+public final class Register {
+    private Register() {}
+
     public static void commands() {
         // OP level 3
         CommandRegistrationCallback.EVENT.register(BIST::register);

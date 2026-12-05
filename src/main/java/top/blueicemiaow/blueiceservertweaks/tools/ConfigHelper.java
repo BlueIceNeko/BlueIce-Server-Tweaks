@@ -10,7 +10,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-public class ConfigHelper {
+public final class ConfigHelper {
+    private ConfigHelper() {}
+
     public static final Path DIR = Paths.get("config");
     public static final Path FILE = DIR.resolve("bist.json");
 

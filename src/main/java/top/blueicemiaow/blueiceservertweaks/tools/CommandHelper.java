@@ -6,12 +6,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
 import top.blueicemiaow.blueiceservertweaks.api.Config;
+import top.blueicemiaow.blueiceservertweaks.api.Constants;
 
-public class CommandHelper {
+public final class CommandHelper {
+    private CommandHelper() {}
+
     public static boolean log(Entity entity, String log) {
-        BlueIceServerTweaks.WRAPPER.info(log);
+        Constants.WRAPPER.info(log);
         if (entity instanceof ServerPlayer player && !player.level().isClientSide()) {
             player.sendSystemMessage(Component.literal(log), false);
             return true;
@@ -21,7 +23,7 @@ public class CommandHelper {
 
     public static boolean log(Entity entity, String log, String logPlayer) {
         if (CommandHelper.log(entity, log)) {
-            BlueIceServerTweaks.WRAPPER.info(CommandHelper.getEntityInfos(entity) + logPlayer);
+            Constants.WRAPPER.info(CommandHelper.getEntityInfos(entity) + logPlayer);
             return true;
         }
         return false;

@@ -27,7 +27,9 @@ import top.blueicemiaow.blueiceservertweaks.tools.ConfigHelper;
 import java.util.Arrays;
 import java.util.Optional;
 
-public class FletchingTable {
+public final class FletchingTable {
+    private FletchingTable() {}
+
     public record Stew(String id, int duration) {}
 
     public static InteractionResult setStew(Player entity, Level level, InteractionHand hand, BlockHitResult hitResult) {

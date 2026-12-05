@@ -6,7 +6,6 @@ import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
-import top.blueicemiaow.blueiceservertweaks.BlueIceServerTweaks;
 import top.blueicemiaow.blueiceservertweaks.api.Config;
 import top.blueicemiaow.blueiceservertweaks.api.Constants;
 import top.blueicemiaow.blueiceservertweaks.api.References;
@@ -20,7 +19,9 @@ import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
 import java.util.Map;
 
-public class PermissionHelper {
+public final class PermissionHelper {
+    private PermissionHelper() {}
+
     public static final Path DIR = Paths.get("config/permissions");
 
     public static final String PERM_CREATE_ERROR = "Unable to create permission file!";
@@ -69,7 +70,7 @@ public class PermissionHelper {
             }
             try {
                 Files.move(oldFile, file, StandardCopyOption.ATOMIC_MOVE);
-                BlueIceServerTweaks.WRAPPER.info("Successfully renamed old permission file.");
+                Constants.WRAPPER.info("Successfully renamed old permission file.");
             } catch (IOException e) {
                 Constants.WRAPPER.warn("Unable to rename old permission file.");
                 e.printStackTrace();

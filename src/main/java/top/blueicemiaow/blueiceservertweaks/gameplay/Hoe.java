@@ -20,7 +20,9 @@ import top.blueicemiaow.blueiceservertweaks.api.Config;
 import top.blueicemiaow.blueiceservertweaks.api.Tags;
 import top.blueicemiaow.blueiceservertweaks.tools.ConfigHelper;
 
-public class Hoe {
+public final class Hoe {
+    private Hoe() {}
+
     public static InteractionResult harvestCrop(Player entity, Level level, InteractionHand hand, BlockHitResult hitResult) {
         if (ConfigHelper.get(Config.hoe_harvest_crop) && check(entity, level, hand)) {
             ServerLevel world = (ServerLevel) level;
