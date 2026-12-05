@@ -59,10 +59,10 @@ public final class PermissionHelper {
     }
 
     public static HashMap<String, Boolean> read(ServerPlayer player) {
-        Path file = DIR.resolve("%s.json".formatted(player.getStringUUID()));
+        Path file = DIR.resolve(player.getStringUUID() + ".json");
         HashMap<String, Boolean> map;
         if (!Files.exists(file)) {
-            Path oldFile = DIR.resolve("%s.json".formatted(CommandHelper.getEntityInfos(player)));
+            Path oldFile = DIR.resolve(CommandHelper.getEntityInfos(player) + ".json");
             if (!Files.exists(oldFile)) {
                 map = new HashMap<>(References.defaultPermissions);
                 References.permissions.put(player.getUUID(), map);
@@ -100,7 +100,7 @@ public final class PermissionHelper {
             e.printStackTrace();
             return;
         }
-        Path file = DIR.resolve("%s.json".formatted(player.getStringUUID()));
+        Path file = DIR.resolve(player.getStringUUID() + ".json");
         if (!Files.exists(file)) {
             try {
                 Files.createFile(file);

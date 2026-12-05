@@ -32,9 +32,11 @@ public class Config {
     public static final String prevent_straw_bed_break = "prevent_straw_bed_break";
     public static final String prevent_brittle_ice_break = "prevent_brittle_ice_break";
     public static final String prevent_copper_oxidize = "prevent_copper_oxidize";
-    public static final String prevent_farmland_be_trampled = "prevent_farmland_be_trampled";
     public static final String prevent_respawn_point_produce_fire = "prevent_respawn_point_produce_fire";
+    public static final String prevent_farmland_be_trampled = "prevent_farmland_be_trampled";
     public static final String prevent_template_be_consumed = "prevent_template_be_consumed";
+    public static final String prevent_villager_be_turned_to_witch = "prevent_villager_be_turned_to_witch";
+    public static final String prevent_villager_be_killed_by_zombie = "prevent_villager_be_killed_by_zombie";
     public static final String prevent_cushion_item_entity_produce_vibration = "prevent_cushion_item_entity_produce_vibration";
     public static final String remove_anvil_damage_limit = "remove_anvil_damage_limit";
     public static final String remove_enchantment_power_limit = "remove_enchantment_power_limit";
@@ -91,7 +93,7 @@ public class Config {
     }
 
     public static final Config defaultConfig = new Config(
-            new HashMap<>(Map.ofEntries(
+            new HashMap<>(Map.<String, Boolean>ofEntries(
                     Map.entry(enhanced_can_disable_shield, false),
                     Map.entry(enhanced_is_wearing_safe_armor, false),
                     Map.entry(enhanced_enchanting_exclusion, false),
@@ -103,9 +105,11 @@ public class Config {
                     Map.entry(prevent_straw_bed_break, false),
                     Map.entry(prevent_brittle_ice_break, false),
                     Map.entry(prevent_copper_oxidize, false),
-                    Map.entry(prevent_farmland_be_trampled, false),
                     Map.entry(prevent_respawn_point_produce_fire, false),
+                    Map.entry(prevent_farmland_be_trampled, false),
                     Map.entry(prevent_template_be_consumed, false),
+                    Map.entry(prevent_villager_be_turned_to_witch, false),
+                    Map.entry(prevent_villager_be_killed_by_zombie, false),
                     Map.entry(prevent_cushion_item_entity_produce_vibration, false),
                     Map.entry(remove_anvil_damage_limit, false),
                     Map.entry(remove_enchantment_power_limit, false),

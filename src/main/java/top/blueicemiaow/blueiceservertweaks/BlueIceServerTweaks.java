@@ -2,7 +2,6 @@ package top.blueicemiaow.blueiceservertweaks;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
-import net.fabricmc.loader.api.entrypoint.EntrypointContainer;
 import net.fabricmc.loader.api.metadata.ModMetadata;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -11,9 +10,7 @@ import top.blueicemiaow.blueiceservertweaks.tools.ConfigHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.Register;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 
-import java.util.List;
-
-public class BlueIceServerTweaks implements ModInitializer {
+public final class BlueIceServerTweaks implements ModInitializer {
     public static final Logger LOGGER = LogManager.getLogger();
 
     public static Config config = null;

@@ -133,6 +133,12 @@ public final class TranslationHelper {
                 new String[] {"Uptime: {0,number,0.00}{1}", "运行时长：{0,number,0.00}{1}"}
         ));
 
+        // GetInfos - mc
+        add("not_found", new Translation(
+                new String[] {"en_us", "zh_cn"},
+                new String[] {"not found", "未找到"}
+        ));
+
         // GetInfos - mem
         add("mem", new Translation(
                 new String[] {"en_us", "zh_cn"},
@@ -226,15 +232,15 @@ public final class TranslationHelper {
         // SetPermission
         add("set_permission", new Translation(
                 new String[] {"en_us", "zh_cn"},
-                new String[] {"The {1} permission for {0} is now set to {2}.", "已将 {0} 的 {1} 权限设置为：{2}"}
+                new String[] {"The {1} permission for {0} is now set to {2}.", "已将 {0} 的 {1} 权限设置为 {2}。"}
         ));
         add("set_permissions", new Translation(
                 new String[] {"en_us", "zh_cn"},
-                new String[] {"All permissions for {0} are now set to {1}.", "已将 {0} 的所有权限设置为：{1}"}
+                new String[] {"All permissions for {0} are now set to {1}.", "已将 {0} 的所有权限设置为 {1}。"}
         ));
         add("get_permission", new Translation(
                 new String[] {"en_us", "zh_cn"},
-                new String[] {"The {1} permission for {0} is now {2}.", "{0} 的 {1} 权限当前为：{2}"}
+                new String[] {"The {1} permission for {0} is now {2}.", "{0} 的 {1} 权限当前为 {2}。"}
         ));
         add("update_permission", new Translation(
                 new String[] {"en_us", "zh_cn"},
@@ -286,17 +292,25 @@ public final class TranslationHelper {
                 new String[] {"en_us", "zh_cn"},
                 new String[] {"Prevent copper block family oxidize", "阻止铜块系列氧化"}
         ));
-        add(Config.prevent_farmland_be_trampled, new Translation(
-                new String[] {"en_us", "zh_cn"},
-                new String[] {"Prevent farmland be trampled", "阻止耕地被踩坏"}
-        ));
         add(Config.prevent_respawn_point_produce_fire, new Translation(
                 new String[] {"en_us", "zh_cn"},
                 new String[] {"Prevent bad respawn point produce fire", "阻止无效重生点起火"}
         ));
+        add(Config.prevent_farmland_be_trampled, new Translation(
+                new String[] {"en_us", "zh_cn"},
+                new String[] {"Prevent farmland be trampled", "阻止耕地被踩坏"}
+        ));
         add(Config.prevent_template_be_consumed, new Translation(
                 new String[] {"en_us", "zh_cn"},
                 new String[] {"Prevent smithing template be consumed", "阻止锻造模板被消耗"}
+        ));
+        add(Config.prevent_villager_be_turned_to_witch, new Translation(
+                new String[] {"en_us", "zh_cn"},
+                new String[] {"Prevent villager be turned into witch", "阻止村民被变为女巫"}
+        ));
+        add(Config.prevent_villager_be_killed_by_zombie, new Translation(
+                new String[] {"en_us", "zh_cn"},
+                new String[] {"Prevent villager be killed by zombie without turning into zombie villager", "阻止村民被僵尸杀死而不变成僵尸村民"}
         ));
         add(Config.prevent_cushion_item_entity_produce_vibration, new Translation(
                 new String[] {"en_us", "zh_cn"},
@@ -468,7 +482,6 @@ public final class TranslationHelper {
     }
 
     public static String format(String key, Object... args) {
-        String pattern = get(key);
-        return MessageFormat.format(pattern, args);
+        return MessageFormat.format(get(key), args);
     }
 }

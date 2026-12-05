@@ -39,6 +39,8 @@
     "LeashableMixin",
     "GhastMixin",
     "HappyGhastMixin",
+    "VillagerMixin",
+    "ZombieMixin",
     "BeaconBlockEntityMixin",
     "PiglinAiMixin",
     "EndIslandFunctionMixin",

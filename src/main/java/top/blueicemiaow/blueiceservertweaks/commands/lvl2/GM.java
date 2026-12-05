@@ -31,7 +31,7 @@ public class GM {
                     player.setGameMode(GameType.SPECTATOR);
                     log(player, GameType.SPECTATOR);
                 } else {
-                    player.sendSystemMessage(Component.literal("%s%s".formatted(TranslationHelper.get("unknown_gamemode"), gamemode)), false);
+                    player.sendSystemMessage(Component.literal(TranslationHelper.format("unknown_gamemode", gamemode)), false);
                 }
             }
             return 0;

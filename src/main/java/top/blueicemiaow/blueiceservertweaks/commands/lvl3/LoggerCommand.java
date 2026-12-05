@@ -20,25 +20,21 @@ public class LoggerCommand {
 
     public static LoggerWrapper getWrapper(CommandContext<CommandSourceStack> arguments) {
         Entity entity = arguments.getSource().getEntity();
-        return entity == null ? CONSOLE : References.wrappers.computeIfAbsent(CommandHelper.getEntityInfos(entity), info -> new LoggerWrapper(LOGGER, info));
-    }
-
-    public static String getLog(CommandContext<CommandSourceStack> arguments) {
-        return StringArgument.getString(arguments, "log");
+        return entity instanceof Entity ? References.wrappers.computeIfAbsent(CommandHelper.getEntityInfos(entity), info -> new LoggerWrapper(LOGGER, info)) : CONSOLE;
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {
         dispatcher.register(Commands.literal("logger").requires(Commands.hasPermission(PermissionHelper.ADMINS)).then(Commands.literal("info").then(Commands.argument("log", StringArgument.greedyString()).executes(arguments -> {
-            getWrapper(arguments).info(getLog(arguments));
+            getWrapper(arguments).info(StringArgument.getString(arguments, "log"));
             return 0;
         }))).then(Commands.literal("warn").then(Commands.argument("log", StringArgument.greedyString()).executes(arguments -> {
-            getWrapper(arguments).warn(getLog(arguments));
+            getWrapper(arguments).warn(StringArgument.getString(arguments, "log"));
             return 0;
         }))).then(Commands.literal("error").then(Commands.argument("log", StringArgument.greedyString()).executes(arguments -> {
-            getWrapper(arguments).error(getLog(arguments));
+            getWrapper(arguments).error(StringArgument.getString(arguments, "log"));
             return 0;
         }))).then(Commands.argument("log", StringArgument.greedyString()).executes(arguments -> {
-            getWrapper(arguments).info(getLog(arguments));
+            getWrapper(arguments).info(StringArgument.getString(arguments, "log"));
             return 0;
         })));
     }

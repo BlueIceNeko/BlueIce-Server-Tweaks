@@ -5,7 +5,7 @@ import org.apache.logging.log4j.Logger;
 public record LoggerWrapper(Logger logger, String prefix) {
     public LoggerWrapper(Logger logger, String prefix) {
         this.logger = logger;
-        this.prefix = "%s: ".formatted(prefix);
+        this.prefix = prefix + ": ";
     }
 
     public void info(String log) {

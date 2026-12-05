@@ -24,10 +24,9 @@ public class Painting {
         dispatcher.register(Commands.literal("painting").then(Commands.argument("id", StringArgument.greedyString()).executes(arguments -> {
             if (arguments.getSource().getEntity() instanceof ServerPlayer player && PermissionHelper.check(player, "painting")) {
                 String id = StringArgument.getString(arguments, "id");
-                String snbt = "{id:\"minecraft:painting\",variant:\"%s\"}".formatted(id);
                 CompoundTag nbt;
                 try {
-                    nbt = TagParser.parseCompoundFully(snbt);
+                    nbt = TagParser.parseCompoundFully("{id:\"minecraft:painting\",variant:\"" + id + "\"}");
                 } catch (CommandSyntaxException e) {
                     e.printStackTrace();
                     return 0;

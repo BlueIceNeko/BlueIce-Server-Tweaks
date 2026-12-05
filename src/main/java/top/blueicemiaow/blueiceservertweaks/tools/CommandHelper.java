@@ -2,10 +2,11 @@ package top.blueicemiaow.blueiceservertweaks.tools;
 
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
 import top.blueicemiaow.blueiceservertweaks.api.Config;
 import top.blueicemiaow.blueiceservertweaks.api.Constants;
 
@@ -14,7 +15,7 @@ public final class CommandHelper {
 
     public static boolean log(Entity entity, String log) {
         Constants.WRAPPER.info(log);
-        if (entity instanceof ServerPlayer player && !player.level().isClientSide()) {
+        if (entity instanceof ServerPlayer player) {
             player.sendSystemMessage(Component.literal(log), false);
             return true;
         }
@@ -42,11 +43,7 @@ public final class CommandHelper {
     }
 
     public static String getEntityInfos(Entity entity) {
-        return entity == null ? "" : "%s(%s)".formatted(entity.getDisplayName().getString(), entity.getStringUUID());
-    }
-
-    public static String getLocationString(BlockPos location) {
-        return getLocationString(location.getX(), location.getY(), location.getZ());
+        return entity instanceof Entity ? "%s(%s)".formatted(entity.getDisplayName().getString(), entity.getStringUUID()) : "NULL";
     }
 
     public static String getLocationString(int x, int y, int z) {
@@ -55,5 +52,13 @@ public final class CommandHelper {
 
     public static String getLocationString(double x, double y, double z) {
         return "(%f, %f, %f)".formatted(x, y, z);
+    }
+
+    public static String getLocationString(Vec3i location) {
+        return getLocationString(location.getX(), location.getY(), location.getZ());
+    }
+
+    public static String getLocationString(Vec3 location) {
+        return getLocationString(location.x, location.y, location.z);
     }
 }
