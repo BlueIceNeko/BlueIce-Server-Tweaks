@@ -9,6 +9,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import top.blueicemiaow.blueiceservertweaks.api.Config;
 import top.blueicemiaow.blueiceservertweaks.api.Constants;
+import top.blueicemiaow.blueiceservertweaks.api.LoggerWrapper;
+import top.blueicemiaow.blueiceservertweaks.api.References;
+import top.blueicemiaow.blueiceservertweaks.commands.lvl3.LoggerCommand;
 
 public final class CommandHelper {
     private CommandHelper() {}
@@ -43,7 +46,11 @@ public final class CommandHelper {
     }
 
     public static String getEntityInfos(Entity entity) {
-        return entity instanceof Entity ? "%s(%s)".formatted(entity.getDisplayName().getString(), entity.getStringUUID()) : "NULL";
+        return entity instanceof Entity ? "%s (%s)".formatted(entity.getDisplayName().getString(), entity.getStringUUID()) : "NULL";
+    }
+
+    public static LoggerWrapper getEntityWrapper(Entity entity) {
+        return entity instanceof Entity ? References.wrappers.computeIfAbsent(getEntityInfos(entity), info -> new LoggerWrapper(LoggerCommand.LOGGER, info)) : LoggerCommand.CONSOLE;
     }
 
     public static String getLocationString(int x, int y, int z) {

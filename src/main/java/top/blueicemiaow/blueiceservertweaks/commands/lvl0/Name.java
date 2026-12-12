@@ -10,7 +10,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 
-public class Name {
+public final class Name {
+    private Name() {}
+
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {
         dispatcher.register(Commands.literal("name").then(Commands.argument("name", StringArgument.greedyString()).executes(arguments -> {
             if (arguments.getSource().getEntity() instanceof ServerPlayer player && PermissionHelper.check(player, "name")) {

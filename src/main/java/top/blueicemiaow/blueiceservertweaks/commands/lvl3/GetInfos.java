@@ -14,11 +14,12 @@ import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Optional;
 
-public class GetInfos {
+public final class GetInfos {
+    private GetInfos() {}
+
     public static String cpu() {
         return cpu(2);
     }

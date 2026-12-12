@@ -13,7 +13,9 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingMenu;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 
-public class Craft {
+public final class Craft {
+    private Craft() {}
+
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {
         dispatcher.register(Commands.literal("craft").executes(arguments -> {
             if (arguments.getSource().getEntity() instanceof ServerPlayer player && PermissionHelper.check(player, "craft")) {

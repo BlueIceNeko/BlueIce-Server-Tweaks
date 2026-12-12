@@ -9,7 +9,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.LevelBasedPermissionSet;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 
-public class Sudo {
+public final class Sudo {
+    private Sudo() {}
+
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {
         dispatcher.register(Commands.literal("sudo").then(Commands.argument("command", StringArgument.greedyString()).executes(arguments -> {
             if (arguments.getSource().getEntity() instanceof ServerPlayer player && PermissionHelper.get(player, "sudo")) {

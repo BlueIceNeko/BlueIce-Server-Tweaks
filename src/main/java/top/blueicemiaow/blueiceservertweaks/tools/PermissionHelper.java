@@ -15,7 +15,6 @@ import java.lang.reflect.Type;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -62,20 +61,9 @@ public final class PermissionHelper {
         Path file = DIR.resolve(player.getStringUUID() + ".json");
         HashMap<String, Boolean> map;
         if (!Files.exists(file)) {
-            Path oldFile = DIR.resolve(CommandHelper.getEntityInfos(player) + ".json");
-            if (!Files.exists(oldFile)) {
-                map = new HashMap<>(References.defaultPermissions);
-                References.permissions.put(player.getUUID(), map);
-                return map;
-            }
-            try {
-                Files.move(oldFile, file, StandardCopyOption.ATOMIC_MOVE);
-                Constants.WRAPPER.info("Successfully renamed old permission file.");
-            } catch (IOException e) {
-                Constants.WRAPPER.warn("Unable to rename old permission file.");
-                e.printStackTrace();
-                file = oldFile;
-            }
+            map = new HashMap<>(References.defaultPermissions);
+            References.permissions.put(player.getUUID(), map);
+            return map;
         }
         try {
             map = new HashMap<>(Constants.GSON.fromJson(Files.readString(file), permissionsType));

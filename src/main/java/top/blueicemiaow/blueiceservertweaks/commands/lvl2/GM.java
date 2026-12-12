@@ -13,32 +13,31 @@ import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 
-public class GM {
+public final class GM {
+    private GM() {}
+
+    public static void set(ServerPlayer player, GameType gamemode) {
+        player.setGameMode(gamemode);
+        Constants.WRAPPER.info(TranslationHelper.format("gm", CommandHelper.getEntityInfos(player), gamemode.getName()));
+    }
+
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {
         dispatcher.register(Commands.literal("gm").requires(Commands.hasPermission(PermissionHelper.GAMEMASTERS)).then(Commands.argument("gamemode", StringArgument.word()).executes(arguments -> {
             if (arguments.getSource().getEntity() instanceof ServerPlayer player) {
                 String gamemode = StringArgument.getString(arguments, "gamemode");
                 if (gamemode.equals("0") || gamemode.equals("s") || gamemode.equals(GameType.SURVIVAL.getName())) {
-                    player.setGameMode(GameType.SURVIVAL);
-                    log(player, GameType.SURVIVAL);
+                    set(player, GameType.SURVIVAL);
                 } else if (gamemode.equals("1") || gamemode.equals("c") || gamemode.equals(GameType.CREATIVE.getName())) {
-                    player.setGameMode(GameType.CREATIVE);
-                    log(player, GameType.CREATIVE);
+                    set(player, GameType.CREATIVE);
                 } else if (gamemode.equals("2") || gamemode.equals("a") || gamemode.equals(GameType.ADVENTURE.getName())) {
-                    player.setGameMode(GameType.ADVENTURE);
-                    log(player, GameType.ADVENTURE);
+                    set(player, GameType.ADVENTURE);
                 } else if (gamemode.equals("3") || gamemode.equals(GameType.SPECTATOR.getName())) {
-                    player.setGameMode(GameType.SPECTATOR);
-                    log(player, GameType.SPECTATOR);
+                    set(player, GameType.SPECTATOR);
                 } else {
                     player.sendSystemMessage(Component.literal(TranslationHelper.format("unknown_gamemode", gamemode)), false);
                 }
             }
             return 0;
         })));
-    }
-
-    public static void log(ServerPlayer player, GameType gamemode) {
-        Constants.WRAPPER.info(TranslationHelper.format("gm", CommandHelper.getEntityInfos(player), gamemode.getName()));
     }
 }

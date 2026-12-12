@@ -22,7 +22,9 @@ import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 import java.util.Arrays;
 import java.util.Optional;
 
-public class Compass {
+public final class Compass {
+    private Compass() {}
+
     public static void run(ServerPlayer player, BlockPos location, String name) {
         if (player.getMainHandItem().is(Items.COMPASS)) {
             String locationString = CommandHelper.getLocationString(location);

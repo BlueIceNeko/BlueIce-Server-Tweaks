@@ -13,7 +13,9 @@ import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 
-public class G {
+public final class G {
+    private G() {}
+
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {
         dispatcher.register(Commands.literal("g").requires(Commands.hasPermission(PermissionHelper.GAMEMASTERS)).then(Commands.argument("item", ItemArgument.item()).executes(arguments -> {
             if (arguments.getSource().getEntity() instanceof ServerPlayer player) {

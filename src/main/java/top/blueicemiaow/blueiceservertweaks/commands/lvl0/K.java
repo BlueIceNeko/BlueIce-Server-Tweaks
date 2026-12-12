@@ -15,7 +15,9 @@ import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 import java.util.HashMap;
 import java.util.UUID;
 
-public class K {
+public final class K {
+    private K() {}
+
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {
         dispatcher.register(Commands.literal("k").executes(arguments -> {
             if (arguments.getSource().getEntity() instanceof ServerPlayer player && PermissionHelper.check(player, "k")) {

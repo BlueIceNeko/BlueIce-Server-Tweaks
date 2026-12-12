@@ -15,7 +15,9 @@ import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 
-public class Goto {
+public final class Goto {
+    private Goto() {}
+
     public static void run(ServerPlayer player, double x, double y, double z, float yaw, float pitch) {
         player.teleportTo(x, y, z);
         player.setYRot(yaw);

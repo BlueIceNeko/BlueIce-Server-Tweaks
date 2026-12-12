@@ -1,6 +1,5 @@
 package top.blueicemiaow.blueiceservertweaks.api;
 
-import net.minecraft.server.level.ServerLevel;
 import top.blueicemiaow.blueiceservertweaks.tools.Post;
 
 import java.util.HashMap;
@@ -86,11 +85,6 @@ public class Config {
             Map.entry(debug_gamerule, Post::debugGamerule),
             Map.entry(smooth_packed_ice_bricks, Post::smoothPackedIceBricks)
     ));
-
-    @FunctionalInterface
-    public interface PostOperation {
-        void run(ServerLevel level, boolean enabled);
-    }
 
     public static final Config defaultConfig = new Config(
             new HashMap<>(Map.<String, Boolean>ofEntries(

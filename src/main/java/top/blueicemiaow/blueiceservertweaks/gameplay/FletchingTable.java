@@ -15,22 +15,22 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.SuspiciousStewEffects;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import top.blueicemiaow.blueiceservertweaks.api.Config;
+import top.blueicemiaow.blueiceservertweaks.api.Pair;
 import top.blueicemiaow.blueiceservertweaks.api.References;
 import top.blueicemiaow.blueiceservertweaks.tools.ConfigHelper;
 
-import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 
 public final class FletchingTable {
     private FletchingTable() {}
-
-    public record Stew(String id, int duration) {}
 
     public static InteractionResult setStew(Player entity, Level level, InteractionHand hand, BlockHitResult hitResult) {
         BlockPos pos = hitResult.getBlockPos();
@@ -40,15 +40,15 @@ public final class FletchingTable {
             if (mainHand.is(Items.MUSHROOM_STEW)) {
                 ItemStack offHand = player.getOffhandItem().copy();
                 if (offHand.is(Items.POTION)) {
-                    Optional<Holder<Potion>> potion = offHand.get(DataComponents.POTION_CONTENTS).potion();
+                    Optional<Holder<Potion>> potion = offHand.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).potion();
                     if (potion.isPresent()) {
                         String potionId = potion.get().getRegisteredName();
                         if (References.stews.containsKey(potionId)) {
-                            Stew stewType = References.stews.get(potionId);
-                            Optional<Holder.Reference<MobEffect>> effect = BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(stewType.id()));
+                            Pair<String, Integer> pair = References.stews.get(potionId);
+                            Optional<Holder.Reference<MobEffect>> effect = BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(pair.left()));
                             if (effect.isPresent()) {
                                 ItemStack stew = new ItemStack(Items.SUSPICIOUS_STEW);
-                                stew.set(DataComponents.SUSPICIOUS_STEW_EFFECTS, new SuspiciousStewEffects(Arrays.asList(new SuspiciousStewEffects.Entry(effect.get(), stewType.duration()))));
+                                stew.set(DataComponents.SUSPICIOUS_STEW_EFFECTS, new SuspiciousStewEffects(List.of(new SuspiciousStewEffects.Entry(effect.get(), pair.right()))));
                                 stew.setCount(mainHand.getCount());
                                 player.setItemInHand(InteractionHand.MAIN_HAND, stew);
                                 ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);

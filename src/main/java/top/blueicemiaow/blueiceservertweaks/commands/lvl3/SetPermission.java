@@ -17,7 +17,9 @@ import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 
 import java.util.Collection;
 
-public class SetPermission {
+public final class SetPermission {
+    private SetPermission() {}
+
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {
         RequiredArgumentBuilder<CommandSourceStack, EntitySelector> builder = Commands.argument("player", EntityArgument.players());
         builder.then(Commands.literal(Constants.WILDCARD).then(Commands.argument("enabled", BooleanArgument.bool()).executes(arguments -> {

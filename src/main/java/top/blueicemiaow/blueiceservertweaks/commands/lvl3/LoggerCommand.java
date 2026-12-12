@@ -6,21 +6,20 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.StringArgument;
-import net.minecraft.world.entity.Entity;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import top.blueicemiaow.blueiceservertweaks.api.LoggerWrapper;
-import top.blueicemiaow.blueiceservertweaks.api.References;
 import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 
-public class LoggerCommand {
+public final class LoggerCommand {
+    private LoggerCommand() {}
+
     public static final Logger LOGGER = LogManager.getLogger();
     public static final LoggerWrapper CONSOLE = new LoggerWrapper(LOGGER, "CONSOLE");
 
-    public static LoggerWrapper getWrapper(CommandContext<CommandSourceStack> arguments) {
-        Entity entity = arguments.getSource().getEntity();
-        return entity instanceof Entity ? References.wrappers.computeIfAbsent(CommandHelper.getEntityInfos(entity), info -> new LoggerWrapper(LOGGER, info)) : CONSOLE;
+    private static LoggerWrapper getWrapper(CommandContext<CommandSourceStack> arguments) {
+        return CommandHelper.getEntityWrapper(arguments.getSource().getEntity());
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext commandBuildContext, Commands.CommandSelection environment) {

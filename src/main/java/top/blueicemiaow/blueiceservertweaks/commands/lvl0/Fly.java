@@ -14,7 +14,9 @@ import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 
 import java.util.UUID;
 
-public class Fly {
+public final class Fly {
+    private Fly() {}
+
     public static void set(ServerPlayer player, boolean enabled) {
         UUID uuid = player.getUUID();
         if (enabled) {
