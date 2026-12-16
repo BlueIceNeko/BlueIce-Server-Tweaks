@@ -50,7 +50,7 @@ public final class CommandHelper {
     }
 
     public static LoggerWrapper getEntityWrapper(Entity entity) {
-        return entity instanceof Entity ? References.wrappers.computeIfAbsent(getEntityInfos(entity), info -> new LoggerWrapper(LoggerCommand.LOGGER, info)) : LoggerCommand.CONSOLE;
+        return entity instanceof Entity ? References.wrappers.computeIfAbsent(entity.getUUID(), uuid -> new LoggerWrapper(LoggerCommand.LOGGER, getEntityInfos(entity))) : LoggerCommand.CONSOLE;
     }
 
     public static String getLocationString(int x, int y, int z) {

@@ -10,7 +10,7 @@ public final class References {
 
     // Dynamic
     public static final HashMap<UUID, HashMap<String, Boolean>> permissions = new HashMap<>();
-    public static final HashMap<String, LoggerWrapper> wrappers = new HashMap<>();
+    public static final HashMap<UUID, LoggerWrapper> wrappers = new HashMap<>();
     public static final HashSet<UUID> fly = new HashSet<>();
     public static final HashMap<UUID, Integer> k = new HashMap<>();
     public static final HashMap<UUID, Integer> respawnImmunity = new HashMap<>();

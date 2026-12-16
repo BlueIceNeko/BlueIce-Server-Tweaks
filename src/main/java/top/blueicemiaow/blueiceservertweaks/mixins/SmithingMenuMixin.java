@@ -9,7 +9,7 @@ import top.blueicemiaow.blueiceservertweaks.api.Config;
 import top.blueicemiaow.blueiceservertweaks.tools.ConfigHelper;
 
 @Mixin(SmithingMenu.class)
-public class SmithingMenuMixin {
+public abstract class SmithingMenuMixin {
     @WrapOperation(
             method = "onTake",
             at = @At(
