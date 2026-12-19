@@ -6,6 +6,7 @@
   "mixins": [
     "LevelMixin",
     "ServerLevelMixin",
+    "EntityMixin",
     "LivingEntityMixin",
     "PlayerMixin",
     "ServerPlayerMixin",
@@ -31,6 +32,7 @@
     "ArmorStandItemMixin",
     "ProjectileWeaponItemMixin",
     "BoneMealItemMixin",
+    "CushionItemMixin",
     "ItemEntityMixin",
     "VehicleEntityMixin",
     "EndermanMixin",

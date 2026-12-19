@@ -312,9 +312,9 @@ public final class TranslationHelper {
                 new String[] {"en_us", "zh_cn"},
                 new String[] {"Prevent villager be killed by zombie without turning into zombie villager", "阻止村民被僵尸杀死而不变成僵尸村民"}
         ));
-        add(Config.prevent_cushion_item_entity_produce_vibration, new Translation(
+        add(Config.prevent_cushion_produce_vibration, new Translation(
                 new String[] {"en_us", "zh_cn"},
-                new String[] {"Prevent cushion item entity produce vibration", "阻止坐垫物品实体震动"}
+                new String[] {"Prevent cushion produce vibration", "阻止坐垫产生震动"}
         ));
         add(Config.remove_anvil_damage_limit, new Translation(
                 new String[] {"en_us", "zh_cn"},

@@ -36,7 +36,7 @@ public class Config {
     public static final String prevent_template_be_consumed = "prevent_template_be_consumed";
     public static final String prevent_villager_be_turned_to_witch = "prevent_villager_be_turned_to_witch";
     public static final String prevent_villager_be_killed_by_zombie = "prevent_villager_be_killed_by_zombie";
-    public static final String prevent_cushion_item_entity_produce_vibration = "prevent_cushion_item_entity_produce_vibration";
+    public static final String prevent_cushion_produce_vibration = "prevent_cushion_produce_vibration";
     public static final String remove_anvil_damage_limit = "remove_anvil_damage_limit";
     public static final String remove_enchantment_power_limit = "remove_enchantment_power_limit";
     public static final String remove_lead_length_limit = "remove_lead_length_limit";
@@ -104,7 +104,7 @@ public class Config {
                     Map.entry(prevent_template_be_consumed, false),
                     Map.entry(prevent_villager_be_turned_to_witch, false),
                     Map.entry(prevent_villager_be_killed_by_zombie, false),
-                    Map.entry(prevent_cushion_item_entity_produce_vibration, false),
+                    Map.entry(prevent_cushion_produce_vibration, false),
                     Map.entry(remove_anvil_damage_limit, false),
                     Map.entry(remove_enchantment_power_limit, false),
                     Map.entry(remove_lead_length_limit, false),
