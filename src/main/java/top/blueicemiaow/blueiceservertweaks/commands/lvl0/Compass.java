@@ -19,7 +19,7 @@ import top.blueicemiaow.blueiceservertweaks.tools.CommandHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.PermissionHelper;
 import top.blueicemiaow.blueiceservertweaks.tools.TranslationHelper;
 
-import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 
 public final class Compass {
@@ -29,7 +29,7 @@ public final class Compass {
         if (player.getMainHandItem().is(Items.COMPASS)) {
             String locationString = CommandHelper.getLocationString(location);
             player.getMainHandItem().set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(GlobalPos.of(player.level().dimension(), location)), false));
-            player.getMainHandItem().set(DataComponents.LORE, new ItemLore(Arrays.asList(Component.literal(TranslationHelper.format("location", locationString)))));
+            player.getMainHandItem().set(DataComponents.LORE, new ItemLore(List.of(Component.literal(TranslationHelper.format("location", locationString)))));
             if (name != null) {
                 player.getMainHandItem().set(DataComponents.CUSTOM_NAME, Component.literal(name));
             }

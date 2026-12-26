@@ -7,7 +7,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityTypes;
@@ -26,18 +25,15 @@ public final class Painting {
         dispatcher.register(Commands.literal("painting").then(Commands.argument("id", StringArgument.greedyString()).executes(arguments -> {
             if (arguments.getSource().getEntity() instanceof ServerPlayer player && PermissionHelper.check(player, "painting")) {
                 String id = StringArgument.getString(arguments, "id");
-                CompoundTag nbt;
                 try {
-                    nbt = TagParser.parseCompoundFully("{id:\"minecraft:painting\",variant:\"" + id + "\"}");
+                    ItemStack painting = new ItemStack(Items.PAINTING);
+                    painting.set(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityTypes.PAINTING, TagParser.parseCompoundFully("{id:\"minecraft:painting\",variant:\"" + id + "\"}")));
+                    painting.setCount(1);
+                    player.getInventory().add(painting);
+                    Constants.WRAPPER.info(TranslationHelper.format("get_painting", CommandHelper.getEntityInfos(player), id));
                 } catch (CommandSyntaxException e) {
                     e.printStackTrace();
-                    return 0;
                 }
-                ItemStack painting = new ItemStack(Items.PAINTING);
-                painting.set(DataComponents.ENTITY_DATA, TypedEntityData.of(EntityTypes.PAINTING, nbt));
-                painting.setCount(1);
-                player.getInventory().add(painting);
-                Constants.WRAPPER.info(TranslationHelper.format("get_painting", CommandHelper.getEntityInfos(player), id));
             }
             return 0;
         })));

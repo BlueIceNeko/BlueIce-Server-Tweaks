@@ -1,4 +1,5 @@
 # Project exclude paths
-/.gradle/
-/build/
-/run/
+.gradle
+.idea
+build
+run

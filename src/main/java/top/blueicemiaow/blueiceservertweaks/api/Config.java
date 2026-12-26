@@ -87,7 +87,7 @@ public class Config {
     ));
 
     public static final Config defaultConfig = new Config(
-            new HashMap<>(Map.<String, Boolean>ofEntries(
+            Map.<String, Boolean>ofEntries(
                     Map.entry(enhanced_can_disable_shield, false),
                     Map.entry(enhanced_is_wearing_safe_armor, false),
                     Map.entry(enhanced_enchanting_exclusion, false),
@@ -140,7 +140,7 @@ public class Config {
                     Map.entry(chiseled_bookshelf_provide_enchantment_power, false),
                     Map.entry(permission_system, true),
                     Map.entry(sudo, true)
-            )),
+            ),
             Translation.defaultLanguage
     );
 
